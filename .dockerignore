@@ -1,0 +1,65 @@
+# Version control
+.git
+.gitignore
+
+# Development files
+.env.example
+.env.local
+.env.development
+docker-compose.override.yml
+
+# IDE files
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs and runtime data
+storage/logs/*
+!storage/logs/.gitkeep
+storage/framework/cache/data/*
+!storage/framework/cache/data/.gitkeep
+storage/framework/sessions/*
+!storage/framework/sessions/.gitkeep
+storage/framework/testing/*
+!storage/framework/testing/.gitkeep
+storage/framework/views/*
+!storage/framework/views/.gitkeep
+
+# Temporary files
+*.log
+*.tmp
+*.temp
+
+# Development dependencies (will be installed in container)
+node_modules/
+vendor/
+
+# Build artifacts
+public/hot
+public/storage
+public/build
+
+# Testing
+coverage/
+.phpunit.result.cache
+
+# Documentation
+README.md
+docs/
+
+# Deployment configs for other platforms
+.sail
+docker-compose.override.yml
+Procfile
+.platform
+.platform.app.yaml

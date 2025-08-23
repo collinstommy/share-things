@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    ports:
+      - "80:80"
+    volumes:
+      - database_storage:/var/www/html/database
+      - app_storage:/var/www/html/storage
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_KEY=${APP_KEY}
+      - APP_URL=${APP_URL:-http://localhost}
+      - QUEUE_CONNECTION=database
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/var/www/html/database/database.sqlite
+    depends_on:
+      - queue
+    restart: unless-stopped
+
+  queue:
+    build: .
+    command: bash -c "sleep 15 && php artisan queue:work --sleep=3 --tries=3 --timeout=300"
+    volumes:
+      - database_storage:/var/www/html/database
+      - app_storage:/var/www/html/storage
+    environment:
+      - APP_ENV=production
+      - APP_DEBUG=false
+      - APP_KEY=${APP_KEY}
+      - APP_URL=${APP_URL:-http://localhost}
+      - QUEUE_CONNECTION=database
+      - DB_CONNECTION=sqlite
+      - DB_DATABASE=/var/www/html/database/database.sqlite
+    restart: unless-stopped
+
+volumes:
+  database_storage:
+    driver: local
+  app_storage:
+    driver: local
