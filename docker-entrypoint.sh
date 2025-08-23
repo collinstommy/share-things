@@ -26,6 +26,13 @@ php artisan migrate --force
 echo "⚡ Optimizing database settings..."
 php artisan db:optimize
 
+# Clear any existing cache first
+echo "🧹 Clearing existing cache..."
+php artisan config:clear
+php artisan route:clear
+php artisan view:clear
+
+
 # Cache configuration for production performance
 echo "🚀 Caching configuration..."
 php artisan config:cache
