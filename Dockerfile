@@ -1,8 +1,8 @@
 FROM php:8.2-apache
 
-# Install dependencies + SQLite
+# Install dependencies + SQLite with dev headers
 RUN apt-get update && apt-get install -y \
-    git curl zip unzip sqlite3 \
+    git curl zip unzip sqlite3 libsqlite3-dev pkg-config \
     && docker-php-ext-install pdo pdo_sqlite \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
